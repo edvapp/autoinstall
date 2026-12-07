@@ -29,17 +29,14 @@ PRINTER_CONNECTION_COLOR="lpd://uniflow01/securePrint_color"
 ## >> lpinfo --make-and-model 'Lexmark' -m
 
 #PRINTER_DRIVER="lsb/usr/CNRCUPSIRADVC7270ZK.ppd"
-PRINTER_DRIVER="openprinting-ppds:0/ppd/openprinting/Canon/cnadvc7260x1g.ppd"
-
+PRINTER_DRIVER="lsb/usr/cel/cel-ir5870cg1-pcl-de.ppd.gz"
 #### END DEFINE PARAMETER
 
 #### START install CANON print diver
 . /etc/default/laus-setup
 
-SOURCE_PATH=$MOUNT_PATH_ON_CLIENT/xBigFiles/Canon/UFRII
-cd ${SOURCE_PATH}
-./install.sh
-
+SOURCE_PATH=$MOUNT_PATH_ON_CLIENT/xBigFiles/Canon/
+apt-get install ${SOURCE_PATH}/cque-de-4.0-10.x86_64.deb
 #### END install CANON print diver
 
 

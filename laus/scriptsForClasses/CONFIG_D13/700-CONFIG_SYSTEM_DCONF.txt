@@ -1,0 +1,19 @@
+Config Gsettings
+
+INFO from:
+https://help.gnome.org/admin/system-admin-guide/stable/dconf-custom-defaults.html.en
+
+ATTENTION: watch for DIFFERENCES in NAMES and PATHES :-(
+on the konsole:
+
+>>gsettings set org.gtk.gtk4.Settings.FileChooser sort-directories-first true
+
+will work, but for a "dconf update" - file you will need the path show in dconf-editor:
+
+[org/gtk/gtk4/settings/file-chooser]
+sort-directories-first=true
+
+REMOVE own setting:
+1. remove file from /etc/dconf/db/defaults.d
+2. run dconf update as root
+3. delet laus - installation file, if necessary

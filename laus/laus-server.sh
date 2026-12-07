@@ -22,7 +22,7 @@
 # Updatescripts may not be executed on LAUS-SERVER!
 if [ $(hostname) = ${LAUS_SERVER} ];
 then
-	log_action_begin_msg "Updatescript may not run on  laus - Server!"
+	#log_action_begin_msg "Updatescript may not run on  laus - Server!"
 	echo "Updatescript may not run on  laus - Server!"
 	exit 7
 fi
@@ -50,11 +50,11 @@ function executeScripts {
 			# test, if script has already been executed and logged on this workstation
 			if [ -f ${UPDATE_LOG_DIR}"/"${CLASSPATH}"."${file} ]
 			then
-				log_action_begin_msg "already executed --> "${CLASSPATH}"."${file}
-				#echo "already executed --> "${CLASSPATH}"."${file}
+				#log_action_begin_msg "already executed --> "${CLASSPATH}"."${file}
+				echo "already executed --> "${CLASSPATH}"."${file}
 			else
-				log_action_begin_msg "running LAUS script --> "${CLASSPATH}"."${file}
-				#echo "running LAUS script --> "${CLASSPATH}"."${file}
+				#log_action_begin_msg "running LAUS script --> "${CLASSPATH}"."${file}
+				echo "running LAUS script --> "${CLASSPATH}"."${file}
 				"./"${file} ${startParameter}
 				# if script has been executed, log it"
 				if [ $? -eq 0 ];
@@ -110,7 +110,8 @@ done
 # souround List of hosts with () to cast to array
 HOSTCLASSES=(${HOSTCLASSES})
 
-log_action_begin_msg "LAUS START --------------------------------------" $(date)
+#log_action_begin_msg "LAUS START on LAUS - server --------------------------------------" $(date)
+echo "LAUS START on LAUS Server ${LAUS_SERVER} --------------------------------------" $(date)
 
 #### get Startparameter: for example: start, stop, cron
 startParameter=$1
@@ -130,7 +131,7 @@ for hostclass in ${HOSTCLASSES[@]}; do
 	fi;
 done
 
-log_action_begin_msg "LAUS STOP ---------------------------------------" $(date)
-
+#log_action_begin_msg "LAUS STOP on LAUS - Server ---------------------------------------" $(date)
+echo "LAUS STOP on LAUS Server ${LAUS_SERVER} ---------------------------------------" $(date)
 
 

@@ -1,0 +1,23 @@
+320-install_restore_standard_user.sh
+Skripte von /usr/local/bin nach /user/local/sbin
+
+410-create_NFS_krb5_Client.sh -> 410-enable_NFS_krb5_Client.sh
+
+510-examinee_block_MEDIA.sh -> 510-examinee_block_media.sh:
+HOOKED_SCRIPT="blockUSBSticksForExaminees.sh" -> HOOKED_SCRIPT="block_usb_sticks_for_examinees.sh"
+alle Skripte nach /usr/local/sbin
+
+510-examinee_block_WWW.sh -> 510-examinee_block_www.sh:
+HOOKED_SCRIPT="blockWWWForExaminees.sh" -> HOOKED_SCRIPT="block_www_for_examinees.sh"
+alle Skripte nach /usr/local/sbin
+
+510-examinee_create_Links.sh -> 510-examinee_create_links.sh
+app-makeDesktopLinkForExaminees.desktop -> app-create_links_for_examinees.desktop
+makeDesktopLinkForExaminees.sh -> create_links_for_examinees.sh
+
+zusätzliche Links nach Dokumente
+
+alle Skripte nach /usr/local/sbin
+
+Dash_to_DOCK:
+Terminal zu favorisierten Apps

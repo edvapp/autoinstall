@@ -1,0 +1,35 @@
+010:
+Namensänderung wegen apt-cacher
+
+110-install_System_Tools.sh:
+stacer entfernt, weil nicht in repositories (falls notwendig, wo)
+
+ALLGEMEIN:
+#apt-uptate entfernen
+
+depends on:
+in Skripten, die es benötigen hinzugefügt
+
+brauchen wir in 210-install_Multimedia.sh
+das lesen von DVDs noch?
+
+419-:
+können wir die neue Version von Thomas Weissl nehmen
+brauchen wir GeoGebra noch? Mathematiker fragen
+
+510-install_Greenfoot.sh:
+neues Paket für Greenfoot herunterladen
+
+510-install_Logisim.sh
+brauchen wir das noch? Nachfragen
+
+510-install_Programming_Stuff.sh:
+brauchen wir
+bluefish libgl1-mesa-dev android-tools-adb default-jdk python3-matplotlib
+noch?
+
+510-install_VS_Codium.sh
+brauchen wir Codium?
+
+620-install_XRDP_Server.sh
+brauchen wir das noch?

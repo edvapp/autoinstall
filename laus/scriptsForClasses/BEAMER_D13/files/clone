@@ -1,0 +1,55 @@
+#!/bin/bash
+
+## FIND SCREENS:
+##
+## show info: gdctl show -properties
+## filter for line: Monitor MonitorName Explanation: grep --only-matching 'Monitor .*'
+## get MonitorName: awk '{ print $2 }
+## first Monitor: head -1
+## second Monitor: tail -1
+SCREEN_1=$(gdctl show --properties | grep --only-matching 'Monitor .*' | awk '{ print $2 }' | head -1)
+SCREEN_2=$(gdctl show --properties | grep --only-matching 'Monitor .*' | awk '{ print $2 }' | tail -1)
+## echo "=== SCREENS ==="
+## echo ${SCREEN_1}
+## echo ${SCREEN_2}
+
+## FIND RESOLUTIONS:
+##
+## show info: gdctl show --modes
+## list info and filter for SCREEN1 resolution: sed -n "/${SCREEN_1}/,/Preferences/{s/\([│├──└ ]\+\)\([0-9]\+x[0-9]\+\)@[0-9.]\+/\2/p}"
+##### search between: sed -n "/${SCREEN_1}/,/Preferences/
+##### grep for start sequence (\1) and resolution (\2) and print resolution (\2)
+## reduce tu unique values: uniq
+RESOLUTIONLIST_SCREEN_1=$(gdctl show --mode | sed -n "/${SCREEN_1}/,/Preferences/{s/\([│├──└ ]\+\)\([0-9]\+x[0-9]\+\)@[0-9.]\+/\2/p}" | uniq)
+RESOLUTIONLIST_SCREEN_2=$(gdctl show --mode | sed -n "/${SCREEN_2}/,/Preferences/{s/\([│├──└ ]\+\)\([0-9]\+x[0-9]\+\)@[0-9.]\+/\2/p}" | uniq)
+## echo "=== RESOLUTIONLISTS FOR SCREENS ==="
+## echo ${RESOLUTIONLIST_SCREEN_1}
+## echo ${RESOLUTIONLIST_SCREEN_2}
+
+## FIND BEST COMMON RESOLUTION:
+##
+## print Modelist in lines: printf '%s\n' "${RESOLUTIONLIST_SCREEN_1}"
+## sort descending: sort -g -r
+## take only double entries: uniq -d
+## take biggest entry: head -1
+RESOLUTION=$(
+    {
+        printf '%s\n' "${RESOLUTIONLIST_SCREEN_1}"
+        printf '%s\n' "${RESOLUTIONLIST_SCREEN_2}"
+    } | sort -g -r | uniq -d | head -1
+)
+## echo "=== RESOLUTION ==="
+## echo "${RESOLUTION}"
+
+## FIND RATES FOR BEST COMMON RESOLUTION
+## same as above, 2. matchgroup in sed now with @RATE 
+## grep for BEST COMMON RESOLUTION
+MODE_AND_RATE_SCREEN_1=$(gdctl show --mode | sed -n "/${SCREEN_1}/,/Preferences/{s/\([│├──└ ]\+\)\([0-9]\+x[0-9]\+@[0-9.]\+\)/\2/p}" | grep --only-matching "${RESOLUTION}@[0-9]*.[0-9]*" | head -1)
+MODE_AND_RATE_SCREEN_2=$(gdctl show --mode | sed -n "/${SCREEN_2}/,/Preferences/{s/\([│├──└ ]\+\)\([0-9]\+x[0-9]\+@[0-9.]\+\)/\2/p}" | grep --only-matching "${RESOLUTION}@[0-9]*.[0-9]*" | head -1)
+## echo "=== MOD AND RATE FOR SCREENS ==="
+## echo ${MODE_AND_RATE_SCREEN_1}
+## echo ${MODE_AND_RATE_SCREEN_2}
+
+## SET MONOTORS TO BEST COMMON RESOLUTION WITH BEST POSSIBLE RATES
+##
+gdctl set --logical-monitor --primary --monitor ${SCREEN_1} --mode ${MODE_AND_RATE_SCREEN_1} --monitor ${SCREEN_2} --mode ${MODE_AND_RATE_SCREEN_2}

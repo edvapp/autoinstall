@@ -26,6 +26,9 @@ PRINTER_DRIVER="drv:///hpcups.drv/hp-laserjet_p2055dn-pcl3.ppd"
 
 #### END DEFINE PARAMETER
 
+### INSTALL ppd - package
+apt-get update
+apt-get -y install printer-driver-hpcups
 
 ## check if printer ${PRINTER_NAME} already installed
 ## remove, if already installed, and enable installation of new one
